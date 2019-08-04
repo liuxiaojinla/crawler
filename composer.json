@@ -1,0 +1,26 @@
+{
+	"name":"xin/article-collect",
+	"description":"一个简单的API即可实现多平台文章采集",
+	"type":"library",
+	"authors":[
+		{
+			"name":"晋",
+			"email":"657306123@qq.com"
+		}
+	],
+	"autoload":{
+		"psr-4":{
+			"xin\\articlecollect\\":"src/"
+		}
+	},
+	"license":"Apache-2.0",
+	"minimum-stability":"stable",
+	"require":{
+		"jaeger/querylist": "^4.1",
+		"ext-curl":"*",
+		"ext-json":"*",
+		"ext-dom":"*",
+		"ext-libxml":"*",
+		"ext-simplexml":"*"
+	}
+}
