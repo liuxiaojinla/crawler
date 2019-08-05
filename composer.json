@@ -21,6 +21,8 @@
 		"ext-json":"*",
 		"ext-dom":"*",
 		"ext-libxml":"*",
-		"ext-simplexml":"*"
+		"ext-simplexml":"*",
+		"anerg2046/sns_auth": "^2.0",
+		"guzzlehttp/guzzle": "^6.3"
 	}
 }

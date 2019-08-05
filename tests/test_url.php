@@ -10,4 +10,5 @@ use xin\articlecollect\ArticleCollect;
 
 require_once '../vendor/autoload.php';
 
-ArticleCollect::url('https://mp.weixin.qq.com/');
+$data = ArticleCollect::url('https://mp.weixin.qq.com/s/3vD2wppFR7Ljl4nO9p97uA');
+var_dump($data);
