@@ -1,6 +1,6 @@
 {
 	"name":"xin/article-collect",
-	"description":"一个简单的API即可实现多平台文章采集，目前已接入：微信公众号，CSDN，简书，阮一峰日志",
+	"description":"一个简单的API即可实现多平台文章采集，目前已接入：微信公众号，CSDN，简书，阮一峰日志，人民网，QQ新闻",
 	"type":"library",
 	"authors":[
 		{
@@ -22,7 +22,6 @@
 		"ext-dom":"*",
 		"ext-libxml":"*",
 		"ext-simplexml":"*",
-		"anerg2046/sns_auth": "^2.0",
 		"guzzlehttp/guzzle": "^6.3"
 	}
 }
