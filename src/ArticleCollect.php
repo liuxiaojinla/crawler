@@ -30,6 +30,9 @@ class ArticleCollect{
 		'csdn'       => 'blog.csdn.net',
 		'jianshu'    => 'www.jianshu.com',
 		'ruanyifeng' => 'www.ruanyifeng.com',
+		'renminwang' => 'money.people.com.cn',
+		'qqnews'     => 'new.qq.com',
+		//		'ifeng'      => 'news.ifeng.com',
 	];
 
 	/**
@@ -38,7 +41,10 @@ class ArticleCollect{
 	 * @var array
 	 */
 	private static $clientConfig = [
-		'verify' => false,
+		'verify'  => false,
+		'headers' => [
+			'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.25 Safari/537.36 Core/1.70.3719.400 QQBrowser/10.5.3715.400',
+		],
 	];
 
 	/**
@@ -114,7 +120,7 @@ class ArticleCollect{
 				$httpStatusCode = $e->getResponse()->getStatusCode();
 				throw new ArticleCollectException("解析失败：{$httpCodeMessage[$httpStatusCode]}");
 			}elseif($e instanceof ConnectException){
-				throw new ArticleCollectException("解析失败：网络连接失败");
+				throw new ArticleCollectException("解析失败：网络连接失败({$e->getMessage()})");
 			}
 
 			throw new ArticleCollectException("解析失败：{$e->getMessage()}");
