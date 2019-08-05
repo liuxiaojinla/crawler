@@ -1,6 +1,6 @@
 <?php
 /**
- * The following code, none of which has BUG.
+ * Talents come from diligence, and knowledge is gained by accumulation.
  *
  * @author: 晋<657306123@qq.com>
  * @date: 2019/8/5 14:14
@@ -8,6 +8,11 @@
 
 namespace xin\articlecollect;
 
+/**
+ * 基础类
+ *
+ * @package xin\articlecollect
+ */
 abstract class AbsArticleCollect implements ArticleCollectInterface{
 
 	/**
