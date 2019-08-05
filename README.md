@@ -3,35 +3,25 @@
 #### 介绍
 一个简单的API即可实现多平台文章采集，目前已接入：微信公众号，CSDN，简书，阮一峰日志，人民网，QQ新闻
 
-#### 软件架构
-软件架构说明
-
-
 #### 安装教程
 
-1. xxxx
-2. xxxx
-3. xxxx
+````
+composer require xin/article-collect
+````
+
 
 #### 使用说明
 
-1. xxxx
-2. xxxx
-3. xxxx
+````$php
+use xin\articlecollect\ArticleCollect;
 
-#### 参与贡献
+require_once '../vendor/autoload.php';
 
-1. Fork 本仓库
-2. 新建 Feat_xxx 分支
-3. 提交代码
-4. 新建 Pull Request
-
-
-#### 码云特技
-
-1. 使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2. 码云官方博客 [blog.gitee.com](https://blog.gitee.com)
-3. 你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解码云上的优秀开源项目
-4. [GVP](https://gitee.com/gvp) 全称是码云最有价值开源项目，是码云综合评定出的优秀开源项目
-5. 码云官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6. 码云封面人物是一档用来展示码云会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+//$data = ArticleCollect::url('https://mp.weixin.qq.com/s/3vD2wppFR7Ljl4nO9p97uA');
+//$data = ArticleCollect::url('https://blog.csdn.net/jimlong/article/details/8606005');
+//$data = ArticleCollect::url('https://www.jianshu.com/p/871c604d9aa2');
+//$data = ArticleCollect::url('http://www.ruanyifeng.com/blog/2019/08/information-theory.html');
+//$data = ArticleCollect::url('http://money.people.com.cn/n1/2019/0805/c42877-31276626.html');
+$data = ArticleCollect::url('https://new.qq.com/omn/FIN20190/FIN2019080500948300.html');
+var_dump($data);
+````
