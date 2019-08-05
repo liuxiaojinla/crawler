@@ -22,11 +22,11 @@ class Wechat extends AbsArticleCollect{
 	/**
 	 * 内容解析
 	 *
-	 * @param string $content HTML内容
+	 * @param string $data HTML内容
 	 * @return array
 	 */
-	public function parse($content){
-		$query = QueryList::html($content);
+	public function parse($data){
+		$query = QueryList::html($data);
 		$title = $query->find('.rich_media_title')->text();
 
 		$content = $query->find('.rich_media_content');

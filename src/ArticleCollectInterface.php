@@ -18,9 +18,9 @@ interface ArticleCollectInterface{
 	/**
 	 * 内容解析
 	 *
-	 * @param string $content HTML内容
+	 * @param string $data HTML内容
 	 * @return array
 	 */
-	public function parse($content);
+	public function parse($data);
 
 }

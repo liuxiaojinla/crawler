@@ -26,7 +26,10 @@ class ArticleCollect{
 	 * @var array
 	 */
 	private static $urlRule = [
-		'wechat' => 'mp.weixin.qq.com',
+		'wechat'     => 'mp.weixin.qq.com',
+		'csdn'       => 'blog.csdn.net',
+		'jianshu'    => 'www.jianshu.com',
+		'ruanyifeng' => 'www.ruanyifeng.com',
 	];
 
 	/**
@@ -35,7 +38,7 @@ class ArticleCollect{
 	 * @var array
 	 */
 	private static $clientConfig = [
-		'verify' => false
+		'verify' => false,
 	];
 
 	/**
@@ -62,6 +65,8 @@ class ArticleCollect{
 	 */
 	public static function factory($driver, array $options = []){
 		if(stripos($driver, '\\') !== 0){
+			$driver = ucwords(str_replace(['-', '_'], ' ', $driver));
+			$driver = str_replace(' ', '', $driver);
 			$driver = "\\xin\\articlecollect\\driver\\{$driver}";
 		}
 
