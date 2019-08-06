@@ -1,8 +1,8 @@
 <?php
 /**
- * The following code, none of which has BUG.
+ * Talents come from diligence, and knowledge is gained by accumulation.
  *
- * @author: BD<liuxingwu@duoguan.com>
+ * @author: 晋<657306123@qq.com>
  * @date: 2019/8/5 16:31
  */
 
