@@ -5,9 +5,9 @@
 
 #### 安装教程
 
-````
+```bash
 composer require xin/article-collect
-````
+```
 
 
 #### 使用说明
