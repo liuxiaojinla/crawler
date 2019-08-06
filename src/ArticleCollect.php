@@ -33,6 +33,8 @@ class ArticleCollect{
 		'renminwang' => 'money.people.com.cn',
 		'qqnews'     => 'new.qq.com',
 		'cnblogs'    => 'www.cnblogs.com',
+		'baijiahao'  => 'baijiahao.baidu.com',
+		'sohu'       => 'www.sohu.com',
 	];
 
 	/**

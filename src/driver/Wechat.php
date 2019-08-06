@@ -44,6 +44,8 @@ class Wechat extends AbsArticleCollect{
 
 		$viewCount = 0;
 
+		$createTime = time();
+
 		return [
 			'title'       => $title,
 			'content'     => $content,
