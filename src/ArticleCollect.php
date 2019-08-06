@@ -32,7 +32,7 @@ class ArticleCollect{
 		'ruanyifeng' => 'www.ruanyifeng.com',
 		'renminwang' => 'money.people.com.cn',
 		'qqnews'     => 'new.qq.com',
-		//		'ifeng'      => 'news.ifeng.com',
+		'cnblogs'    => 'www.cnblogs.com',
 	];
 
 	/**

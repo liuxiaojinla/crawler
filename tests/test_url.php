@@ -15,5 +15,6 @@ require_once '../vendor/autoload.php';
 //$data = ArticleCollect::url('https://www.jianshu.com/p/871c604d9aa2');
 //$data = ArticleCollect::url('http://www.ruanyifeng.com/blog/2019/08/information-theory.html');
 //$data = ArticleCollect::url('http://money.people.com.cn/n1/2019/0805/c42877-31276626.html');
-$data = ArticleCollect::url('https://new.qq.com/omn/FIN20190/FIN2019080500948300.html');
+//$data = ArticleCollect::url('https://new.qq.com/omn/FIN20190/FIN2019080500948300.html');
+$data = ArticleCollect::url('https://www.cnblogs.com/mithrandirw/p/8468925.html');
 var_dump($data);

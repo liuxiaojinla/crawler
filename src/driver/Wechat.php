@@ -42,9 +42,13 @@ class Wechat extends AbsArticleCollect{
 		});
 		$content = $content->html();
 
+		$viewCount = 0;
+
 		return [
-			'title'   => $title,
-			'content' => $content,
+			'title'       => $title,
+			'content'     => $content,
+			'view_count'  => $viewCount,
+			'create_time' => $createTime,
 		];
 	}
 }
