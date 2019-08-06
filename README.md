@@ -5,7 +5,7 @@
 
 #### 安装教程
 
-```shell
+```bash
 composer require xin/article-collect
 ```
 
