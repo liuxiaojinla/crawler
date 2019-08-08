@@ -25,29 +25,31 @@ class ArticleCollect{
 	 *
 	 * @var array
 	 */
-	private static $urlRule = [
-		'wechat'     => 'mp.weixin.qq.com',
-		'csdn'       => 'blog.csdn.net',
-		'jianshu'    => 'www.jianshu.com',
-		'ruanyifeng' => 'www.ruanyifeng.com',
-		'renminwang' => 'money.people.com.cn',
-		'qqnews'     => 'new.qq.com',
-		'cnblogs'    => 'www.cnblogs.com',
-		'baijiahao'  => 'baijiahao.baidu.com',
-		'sohu'       => 'www.sohu.com',
-	];
+	private static $urlRule
+		= [
+			'wechat'     => 'mp.weixin.qq.com',
+			'csdn'       => 'blog.csdn.net',
+			'jianshu'    => 'www.jianshu.com',
+			'ruanyifeng' => 'www.ruanyifeng.com',
+			'renminwang' => 'money.people.com.cn',
+			'qqnews'     => 'new.qq.com',
+			'cnblogs'    => 'www.cnblogs.com',
+			'baijiahao'  => 'baijiahao.baidu.com',
+			'sohu'       => 'www.sohu.com',
+		];
 
 	/**
 	 * 客户端默认配置
 	 *
 	 * @var array
 	 */
-	private static $clientConfig = [
-		'verify'  => false,
-		'headers' => [
-			'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.25 Safari/537.36 Core/1.70.3719.400 QQBrowser/10.5.3715.400',
-		],
-	];
+	private static $clientConfig
+		= [
+			'verify'  => false,
+			'headers' => [
+				'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.25 Safari/537.36 Core/1.70.3719.400 QQBrowser/10.5.3715.400',
+			],
+		];
 
 	/**
 	 * 静态调用处理
@@ -79,7 +81,7 @@ class ArticleCollect{
 		}
 
 		if(!class_exists($driver)){
-			throw new \RuntimeException("文章抓取驱动不存在：{$driver}");
+			throw new \LogicException("文章抓取驱动不存在：{$driver}");
 		}
 
 		return new $driver($options);
@@ -134,11 +136,12 @@ class ArticleCollect{
 	 *
 	 * @param string $url
 	 * @return \xin\articlecollect\AbsArticleCollect
+	 * @throws \xin\articlecollect\ArticleCollectException
 	 */
 	public static function parseUrlToDriver($url){
 		$driver = self::parseUrlToDriverName($url);
 		if(empty($driver)){
-			throw new \LogicException("未找到合适的文章抓取驱动");
+			throw new ArticleCollectException("未找到合适的文章抓取驱动");
 		}
 
 		return self::factory($driver);
