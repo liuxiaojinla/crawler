@@ -81,7 +81,7 @@ class ArticleCollect{
 		}
 
 		if(!class_exists($driver)){
-			throw new \LogicException("文章抓取驱动不存在：{$driver}");
+			throw new \LogicException("文章抓取驱动不存在：{$driver}", 40400);
 		}
 
 		return new $driver($options);
@@ -141,7 +141,7 @@ class ArticleCollect{
 	public static function parseUrlToDriver($url){
 		$driver = self::parseUrlToDriverName($url);
 		if(empty($driver)){
-			throw new ArticleCollectException("未找到合适的文章抓取驱动");
+			throw new ArticleCollectException("未找到合适的文章抓取驱动", 40400);
 		}
 
 		return self::factory($driver);
