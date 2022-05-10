@@ -1,27 +1,29 @@
 {
-	"name":"xin/article-collect",
-	"description":"一个简单的API即可实现多平台文章采集，目前已接入：微信公众号，CSDN，博客园，简书，阮一峰日志，人民网，QQ新闻，百家号",
-	"type":"library",
-	"authors":[
-		{
-			"name":"晋",
-			"email":"657306123@qq.com"
-		}
-	],
-	"autoload":{
-		"psr-4":{
-			"xin\\articlecollect\\":"src/"
-		}
-	},
-	"license":"Apache-2.0",
-	"minimum-stability":"stable",
-	"require":{
-		"jaeger/querylist":"^4.1",
-		"ext-curl":"*",
-		"ext-json":"*",
-		"ext-dom":"*",
-		"ext-libxml":"*",
-		"ext-simplexml":"*",
-		"guzzlehttp/guzzle":"^6.3"
-	}
+  "name": "xin/crawler",
+  "description": "一个简单的API即可实现多平台文章采集，目前已接入：微信公众号，CSDN，博客园，简书，人民网，QQ新闻，百家号",
+  "type": "library",
+  "authors": [
+    {
+      "name": "晋",
+      "email": "657306123@qq.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Xin\\Crawler\\": "src/"
+    }
+  },
+  "license": "Apache-2.0",
+  "minimum-stability": "stable",
+  "require": {
+    "jaeger/querylist": "^4.1",
+    "guzzlehttp/guzzle": "^6.3 | ^7.0",
+    "xin/support": "^1.0",
+    "xin/capsule": "^1.0",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-dom": "*",
+    "ext-libxml": "*",
+    "ext-simplexml": "*"
+  }
 }

@@ -1,22 +1,23 @@
 <?php
-/**
- * Talents come from diligence, and knowledge is gained by accumulation.
- *
- * @author: 晋<657306123@qq.com>
- * @date: 2019/8/5 16:09
- */
 
-namespace xin\articlecollect\driver;
+namespace Xin\Crawler\Parsers;
 
 use QL\QueryList;
-use xin\articlecollect\AbsArticleCollect;
+use Xin\Crawler\AbstractCrawlerParser;
 
 /**
- * 抓取CSDN文章
- *
- * @package xin\articlecollect\driver
+ * 百家号
  */
-class Baijiahao extends AbsArticleCollect{
+class BaijiahaoCrawlerParser extends AbstractCrawlerParser
+{
+
+	/**
+	 * @inheritDoc
+	 */
+	protected static function getMatchDomains()
+	{
+		return ['baijiahao.baidu.com'];
+	}
 
 	/**
 	 * 内容解析
@@ -24,7 +25,8 @@ class Baijiahao extends AbsArticleCollect{
 	 * @param string $data HTML内容
 	 * @return array
 	 */
-	public function parse($data){
+	public function parse($data)
+	{
 		$query = QueryList::html($data);
 		$title = $query->find('.article-title')->text();
 
@@ -45,9 +47,9 @@ class Baijiahao extends AbsArticleCollect{
 		$content = $content->html();
 
 		return [
-			'title'       => $title,
-			'content'     => $content,
-			'view_count'  => $viewCount,
+			'title' => $title,
+			'content' => $content,
+			'view_count' => $viewCount,
 			'create_time' => $createTime,
 		];
 	}

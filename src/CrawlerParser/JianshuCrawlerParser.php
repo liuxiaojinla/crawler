@@ -1,18 +1,21 @@
 <?php
-/**
- * Talents come from diligence, and knowledge is gained by accumulation.
- *
- * @author: 晋<657306123@qq.com>
- * @date: 2019/8/5 16:31
- */
 
-namespace xin\articlecollect\driver;
+namespace Xin\Crawler\Parsers;
 
 use QL\Dom\Elements;
 use QL\QueryList;
-use xin\articlecollect\AbsArticleCollect;
+use Xin\Crawler\AbstractCrawlerParser;
 
-class Jianshu extends AbsArticleCollect{
+class JianshuCrawlerParser extends AbstractCrawlerParser
+{
+
+	/**
+	 * @inheritDoc
+	 */
+	protected static function getMatchDomains()
+	{
+		return ['www.jianshu.com'];
+	}
 
 	/**
 	 * 内容解析
@@ -20,7 +23,8 @@ class Jianshu extends AbsArticleCollect{
 	 * @param string $data HTML内容
 	 * @return array
 	 */
-	public function parse($data){
+	public function parse($data)
+	{
 		$query = QueryList::html($data);
 		$title = $query->find('.article .title')->text();
 
@@ -38,10 +42,10 @@ class Jianshu extends AbsArticleCollect{
 		$viewCount = 0;
 
 		$content = $query->find('.show-content-free');
-		$content->find('img')->map(function(Elements $item){
+		$content->find('img')->map(function (Elements $item) {
 			$imgUrl = $item->attr('data-original-src');
 			$item->removeAttr('data-original-src');
-			if($imgUrl){
+			if ($imgUrl) {
 				$item->attr('src', $imgUrl);
 			}
 
@@ -50,9 +54,9 @@ class Jianshu extends AbsArticleCollect{
 		$content = $content->html();
 
 		return [
-			'title'       => $title,
-			'content'     => $content,
-			'view_count'  => $viewCount,
+			'title' => $title,
+			'content' => $content,
+			'view_count' => $viewCount,
 			'create_time' => $createTime,
 		];
 	}

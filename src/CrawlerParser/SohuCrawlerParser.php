@@ -1,18 +1,20 @@
 <?php
-/**
- * Talents come from diligence, and knowledge is gained by accumulation.
- *
- * @author: 晋<657306123@qq.com>
- * @date: 2019/8/5 16:31
- */
 
-namespace xin\articlecollect\driver;
+namespace Xin\Crawler\Parsers;
 
-use QL\Dom\Elements;
 use QL\QueryList;
-use xin\articlecollect\AbsArticleCollect;
+use Xin\Crawler\AbstractCrawlerParser;
 
-class Sohu extends AbsArticleCollect{
+class SohuCrawlerParser extends AbstractCrawlerParser
+{
+
+	/**
+	 * @inheritDoc
+	 */
+	protected static function getMatchDomains()
+	{
+		return ['www.sohu.com'];
+	}
 
 	/**
 	 * 内容解析
@@ -20,7 +22,8 @@ class Sohu extends AbsArticleCollect{
 	 * @param string $data HTML内容
 	 * @return array
 	 */
-	public function parse($data){
+	public function parse($data)
+	{
 		$query = QueryList::html($data);
 		$title = $query->find('.text-title h1')->text();
 
@@ -34,9 +37,9 @@ class Sohu extends AbsArticleCollect{
 		$content = $content->html();
 
 		return [
-			'title'       => $title,
-			'content'     => $content,
-			'view_count'  => $viewCount,
+			'title' => $title,
+			'content' => $content,
+			'view_count' => $viewCount,
 			'create_time' => $createTime,
 		];
 	}

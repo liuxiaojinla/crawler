@@ -1,17 +1,23 @@
 <?php
-/**
- * The following code, none of which has BUG.
- *
- * @author: BD<liuxingwu@duoguan.com>
- * @date: 2019/8/6 15:47
- */
 
-namespace xin\articlecollect\driver;
+namespace Xin\Crawler\Parsers;
 
 use QL\QueryList;
-use xin\articlecollect\AbsArticleCollect;
+use Xin\Crawler\AbstractCrawlerParser;
 
-class Cnblogs extends AbsArticleCollect{
+/**
+ * 博客园
+ */
+class CNBlogCrawlerParser extends AbstractCrawlerParser
+{
+
+	/**
+	 * @inheritDoc
+	 */
+	protected static function getMatchDomains()
+	{
+		return ['www.cnblogs.com'];
+	}
 
 	/**
 	 * 内容解析
@@ -19,7 +25,8 @@ class Cnblogs extends AbsArticleCollect{
 	 * @param string $data HTML内容
 	 * @return array
 	 */
-	public function parse($data){
+	public function parse($data)
+	{
 		$query = QueryList::html($data);
 		$title = $query->find('#cb_post_title_url')->text();
 
@@ -33,9 +40,9 @@ class Cnblogs extends AbsArticleCollect{
 		$content = $content->html();
 
 		return [
-			'title'       => $title,
-			'content'     => $content,
-			'view_count'  => $viewCount,
+			'title' => $title,
+			'content' => $content,
+			'view_count' => $viewCount,
 			'create_time' => $createTime,
 		];
 	}
